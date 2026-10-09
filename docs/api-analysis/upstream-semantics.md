@@ -2,7 +2,7 @@
 
 This document records behavior relevant to callers of the TeamStorm CWM Public API. Its public sources of truth are:
 
-- the committed OpenAPI snapshot [`../openapi/swagger-v4.24.0.json`](../openapi/swagger-v4.24.0.json);
+- the committed OpenAPI snapshot [`../openapi/swagger-v4.25.0b.json`](../openapi/swagger-v4.25.0b.json);
 - the typed request/response models and resource wrappers in this repository;
 - responses observed on the TeamStorm deployment you operate against.
 
@@ -191,6 +191,6 @@ api.workitem_time_metrics.update("SPACE", workitem_id="SPACE-1", metric_id=metri
 
 **API documentation URLs (TS-7821).** The interactive API reference moved to `/api/v1/docs` and the OpenAPI JSON to `/api/v1/swagger.json`; the old `/cwm/public/swagger` and `/cwm/public/scalar` URLs redirect to `/api/v1/docs`. The API base `/cwm/public/api/v1` and the `PrivateToken` authorization are unchanged.
 
-**Not in v4.24.0.** The web-link attribute type (TS-5949) is not part of this snapshot: `AttributeType` still has the seven values `UniString`, `Number`, `Date`, `UniSelect`, `Tag`, `User`, `TimeDuration`. It needs a newer spec snapshot before the wrapper can support it.
+**Web-link attribute (TS-5949), v4.25.0b.** `AttributeType` gained `Link` (now eight values). Workitem attribute values add `LinkFieldValueModel`, `CreateLinkFieldRequestBody` and `UpdateLinkFieldRequestBody`, each a plain string `value` capped at 2048 characters (nullable on update and in responses). The same schema change is already on the `patch/4.24` branch, so it is expected in 4.24.1. The snapshot is taken from the `v4.25.0b` tag.
 
 **Permission enum.** `Permission` gained `WorkspaceTimeMetrics` in v4.24.0; the wrapper also mirrors `WorkspaceTreeMove`, which was missing from the v4.18.0-era enum. `tests/api/test_models_enums.py` compares every wrapper enum with the committed snapshot.

@@ -22,6 +22,7 @@ class ModelsExportsTestCase(unittest.TestCase):
             "CreateAttributeRequestBody",
             "PatchAttributeRequestBody",
             "UpdateUserFieldValueModel",
+            "UpdateLinkFieldRequestBody",
             "UpdateUniStringFieldRequestBody",
             "UpdateNumberFieldRequestBody",
             "UpdateDateFieldRequestBody",

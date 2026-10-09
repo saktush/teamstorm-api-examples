@@ -11807,6 +11807,9 @@
                     "$ref": "#/components/schemas/UpdateUniStringFieldRequestBody"
                   },
                   {
+                    "$ref": "#/components/schemas/UpdateLinkFieldRequestBody"
+                  },
+                  {
                     "$ref": "#/components/schemas/UpdateNumberFieldRequestBody"
                   },
                   {
@@ -11830,6 +11833,7 @@
                   "propertyName": "type",
                   "mapping": {
                     "UniString": "#/components/schemas/UpdateUniStringFieldRequestBody",
+                    "Link": "#/components/schemas/UpdateLinkFieldRequestBody",
                     "Number": "#/components/schemas/UpdateNumberFieldRequestBody",
                     "Date": "#/components/schemas/UpdateDateFieldRequestBody",
                     "UniSelect": "#/components/schemas/UpdateUniSelectFieldRequestBody",
@@ -11851,6 +11855,9 @@
                   "oneOf": [
                     {
                       "$ref": "#/components/schemas/UniStringFieldValueModel"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LinkFieldValueModel"
                     },
                     {
                       "$ref": "#/components/schemas/NumberFieldValueModel"
@@ -11876,6 +11883,7 @@
                     "propertyName": "type",
                     "mapping": {
                       "UniString": "#/components/schemas/UniStringFieldValueModel",
+                      "Link": "#/components/schemas/LinkFieldValueModel",
                       "Number": "#/components/schemas/NumberFieldValueModel",
                       "Date": "#/components/schemas/DateFieldValueModel",
                       "UniSelect": "#/components/schemas/UniSelectFieldValueModel",
@@ -17113,6 +17121,7 @@
       "AttributeType": {
         "enum": [
           "UniString",
+          "Link",
           "Number",
           "Date",
           "UniSelect",
@@ -17159,6 +17168,7 @@
           "propertyName": "type",
           "mapping": {
             "UniString": "#/components/schemas/UniStringFieldValueModel",
+            "Link": "#/components/schemas/LinkFieldValueModel",
             "Number": "#/components/schemas/NumberFieldValueModel",
             "Date": "#/components/schemas/DateFieldValueModel",
             "UniSelect": "#/components/schemas/UniSelectFieldValueModel",
@@ -17180,6 +17190,9 @@
               "oneOf": [
                 {
                   "$ref": "#/components/schemas/UniStringFieldValueModel"
+                },
+                {
+                  "$ref": "#/components/schemas/LinkFieldValueModel"
                 },
                 {
                   "$ref": "#/components/schemas/NumberFieldValueModel"
@@ -17205,6 +17218,7 @@
                 "propertyName": "type",
                 "mapping": {
                   "UniString": "#/components/schemas/UniStringFieldValueModel",
+                  "Link": "#/components/schemas/LinkFieldValueModel",
                   "Number": "#/components/schemas/NumberFieldValueModel",
                   "Date": "#/components/schemas/DateFieldValueModel",
                   "UniSelect": "#/components/schemas/UniSelectFieldValueModel",
@@ -17491,6 +17505,7 @@
           "propertyName": "type",
           "mapping": {
             "UniString": "#/components/schemas/CreateUniStringFieldRequestBody",
+            "Link": "#/components/schemas/CreateLinkFieldRequestBody",
             "Number": "#/components/schemas/CreateNumberFieldRequestBody",
             "Date": "#/components/schemas/CreateDateFieldRequestBody",
             "UniSelect": "#/components/schemas/CreateUniSelectFieldRequestBody",
@@ -17615,6 +17630,28 @@
         },
         "additionalProperties": false,
         "description": "Тело запроса для создания папки."
+      },
+      "CreateLinkFieldRequestBody": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CreateAttributeValueRequestBody"
+          },
+          {
+            "required": [
+              "value"
+            ],
+            "type": "object",
+            "properties": {
+              "value": {
+                "maxLength": 2048,
+                "type": "string",
+                "description": "#CreateLinkFieldRequestBody.Value"
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "#CreateLinkFieldRequestBody"
       },
       "CreateNumberFieldRequestBody": {
         "allOf": [
@@ -18483,6 +18520,9 @@
                   "$ref": "#/components/schemas/CreateUniStringFieldRequestBody"
                 },
                 {
+                  "$ref": "#/components/schemas/CreateLinkFieldRequestBody"
+                },
+                {
                   "$ref": "#/components/schemas/CreateNumberFieldRequestBody"
                 },
                 {
@@ -18506,6 +18546,7 @@
                 "propertyName": "type",
                 "mapping": {
                   "UniString": "#/components/schemas/CreateUniStringFieldRequestBody",
+                  "Link": "#/components/schemas/CreateLinkFieldRequestBody",
                   "Number": "#/components/schemas/CreateNumberFieldRequestBody",
                   "Date": "#/components/schemas/CreateDateFieldRequestBody",
                   "UniSelect": "#/components/schemas/CreateUniSelectFieldRequestBody",
@@ -19110,6 +19151,25 @@
           }
         ],
         "description": "Группа, которой предоставлен доступ."
+      },
+      "LinkFieldValueModel": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AttributeValueModel"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "description": "#LinkFieldValueModel.Value",
+                "nullable": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "#LinkFieldValueModel"
       },
       "LinkTypeModel": {
         "required": [
@@ -21434,6 +21494,7 @@
           "propertyName": "type",
           "mapping": {
             "UniString": "#/components/schemas/UpdateUniStringFieldRequestBody",
+            "Link": "#/components/schemas/UpdateLinkFieldRequestBody",
             "Number": "#/components/schemas/UpdateNumberFieldRequestBody",
             "Date": "#/components/schemas/UpdateDateFieldRequestBody",
             "UniSelect": "#/components/schemas/UpdateUniSelectFieldRequestBody",
@@ -21530,6 +21591,29 @@
           }
         ],
         "description": "Тело запроса для обновления значения атрибута «Дата»."
+      },
+      "UpdateLinkFieldRequestBody": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/UpdateAttributeValueRequestBody"
+          },
+          {
+            "required": [
+              "value"
+            ],
+            "type": "object",
+            "properties": {
+              "value": {
+                "maxLength": 2048,
+                "type": "string",
+                "description": "#UpdateLinkFieldRequestBody.Value",
+                "nullable": true
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "#UpdateLinkFieldRequestBody"
       },
       "UpdateNumberFieldRequestBody": {
         "allOf": [
@@ -22314,6 +22398,9 @@
                   "$ref": "#/components/schemas/UniStringFieldValueModel"
                 },
                 {
+                  "$ref": "#/components/schemas/LinkFieldValueModel"
+                },
+                {
                   "$ref": "#/components/schemas/NumberFieldValueModel"
                 },
                 {
@@ -22337,6 +22424,7 @@
                 "propertyName": "type",
                 "mapping": {
                   "UniString": "#/components/schemas/UniStringFieldValueModel",
+                  "Link": "#/components/schemas/LinkFieldValueModel",
                   "Number": "#/components/schemas/NumberFieldValueModel",
                   "Date": "#/components/schemas/DateFieldValueModel",
                   "UniSelect": "#/components/schemas/UniSelectFieldValueModel",

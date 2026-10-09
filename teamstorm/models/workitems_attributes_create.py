@@ -32,6 +32,18 @@ class CreateUniStringFieldRequestBody(CreateAttributeValueRequestBody):
     value: str
 
 
+class CreateLinkFieldRequestBody(CreateAttributeValueRequestBody):
+    """
+    Variant selected when `type == "Link"`: sets a web-link (URL) attribute
+    value. `value` is a required (non-nullable) string, at most 2048 characters.
+
+    Swagger: CreateLinkFieldRequestBody (allOf CreateAttributeValueRequestBody + value)
+    """
+
+    type: Literal[AttributeType.Link] = AttributeType.Link
+    value: str = Field(max_length=2048)
+
+
 class CreateNumberFieldRequestBody(CreateAttributeValueRequestBody):
     """
     Variant selected when `type == "Number"`: `value` is a required float.
@@ -127,6 +139,7 @@ class CreateTimeFieldRequestBody(CreateAttributeValueRequestBody):
 # workitem-creation attribute value is required.
 CreateWorkitemAttributeRequestBody = Annotated[
     CreateUniStringFieldRequestBody
+    | CreateLinkFieldRequestBody
     | CreateNumberFieldRequestBody
     | CreateDateFieldRequestBody
     | CreateUniSelectFieldRequestBody

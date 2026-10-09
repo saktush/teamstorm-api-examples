@@ -13,6 +13,7 @@ class AttributeType(StrEnum):
     """
 
     UniString = "UniString"
+    Link = "Link"
     Number = "Number"
     Date = "Date"
     UniSelect = "UniSelect"
