@@ -15,6 +15,7 @@ _TYPE_ALIASES: dict[str, AttributeType] = {
     "unistring": AttributeType.UniString,
     "string": AttributeType.UniString,
     "text": AttributeType.UniString,
+    "link": AttributeType.Link,
     "number": AttributeType.Number,
     "num": AttributeType.Number,
     "int": AttributeType.Number,

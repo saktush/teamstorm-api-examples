@@ -198,11 +198,11 @@ class EnumsModelTestCase(unittest.TestCase):
 
     def test_every_spec_enum_is_mirrored_exactly(self) -> None:
         """
-        Every enum schema in the committed v4.24.0 snapshot must exist in the
+        Every enum schema in the committed v4.24.1 snapshot must exist in the
         wrapper with exactly the spec's values (no missing value, no extra
         one, same order), and every wrapper enum must exist in the spec.
         """
-        spec_path = Path(__file__).resolve().parent.parent.parent / "docs" / "openapi" / "swagger-v4.25.0b.json"
+        spec_path = Path(__file__).resolve().parent.parent.parent / "docs" / "openapi" / "swagger-v4.24.1.json"
         schemas = json.loads(spec_path.read_text(encoding="utf-8"))["components"]["schemas"]
         spec_enums = {name: schema["enum"] for name, schema in schemas.items() if "enum" in schema}
 

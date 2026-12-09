@@ -282,7 +282,7 @@ class TimeFieldValueModel(AttributeValueModel):
     value: int | None = None
 
 
-# Discriminated union of all seven workitem attribute value shapes, tagged by
+# Discriminated union of all eight workitem attribute value shapes, tagged by
 # `type`. Used wherever a response embeds a workitem's live attribute values
 # (see `WorkitemModel`); pydantic picks the concrete subclass from the `type`
 # field automatically on validation.

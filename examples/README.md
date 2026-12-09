@@ -190,7 +190,7 @@ python examples/import_toolkit/import_agile.py \
   `assignee_username`, `sprint_name`, `type`, `Parent`, а также колонки
   пользовательских атрибутов вида `attribute_name[AttributeType]` — например,
   `comment[UniString]`, `estimate[Number]`, `target_date[Date]`,
-  `severity[UniSelect]`, `tags[Tag]`, `reviewer[User]`, `spent[TimeDuration]`.
+  `severity[UniSelect]`, `tags[Tag]`, `reviewer[User]`, `spent[TimeDuration]`, `documentation[Link]`. Тип `Link` доступен в TeamStorm 4.24.1 и новее.
 
 Имена колонок сопоставляются без учёта регистра и небуквенно-цифровых
 символов, поэтому `Assignee Username` и `assignee_username` — это одна и та же

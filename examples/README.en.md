@@ -181,7 +181,7 @@ Without this flag, no membership changes are made.
   `assignee_username`, `sprint_name`, `type`, `Parent`, plus custom-attribute
   columns named `attribute_name[AttributeType]` -- e.g. `comment[UniString]`,
   `estimate[Number]`, `target_date[Date]`, `severity[UniSelect]`, `tags[Tag]`,
-  `reviewer[User]`, `spent[TimeDuration]`.
+  `reviewer[User]`, `spent[TimeDuration]`, `documentation[Link]`. The `Link` type is available in TeamStorm 4.24.1 and later.
 
 Column names are matched case-insensitively and ignoring non-alphanumeric
 characters, so `Assignee Username` and `assignee_username` are the same column.

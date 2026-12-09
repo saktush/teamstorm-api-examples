@@ -144,7 +144,7 @@ class UpdateTimeFieldRequestBody(UpdateAttributeValueRequestBody):
     value: int | None
 
 
-# Discriminated union of all seven update-attribute-value request shapes,
+# Discriminated union of all eight update-attribute-value request shapes,
 # tagged by `type`. Construct one of the concrete `Update*FieldRequestBody`
 # instances (never `UpdateAttributeValueRequestBody` itself) and pass it to
 # WorkitemsAPI.update_attribute.

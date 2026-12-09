@@ -10,6 +10,7 @@ from dateutil.parser import isoparse
 from teamstorm.models.enums import AttributeType
 from teamstorm.models.workitems_attributes_create import (
     CreateDateFieldRequestBody,
+    CreateLinkFieldRequestBody,
     CreateNumberFieldRequestBody,
     CreateTagFieldRequestBody,
     CreateTimeFieldRequestBody,
@@ -21,6 +22,7 @@ from teamstorm.models.workitems_attributes_create import (
 )
 from teamstorm.models.workitems_attributes_update import (
     UpdateDateFieldRequestBody,
+    UpdateLinkFieldRequestBody,
     UpdateNumberFieldRequestBody,
     UpdateTagFieldRequestBody,
     UpdateTimeFieldRequestBody,
@@ -67,7 +69,7 @@ def normalize_attribute_cell(
     if not normalized:
         return None
 
-    if attribute_type == AttributeType.UniString:
+    if attribute_type in (AttributeType.UniString, AttributeType.Link):
         return normalized
 
     if attribute_type == AttributeType.Number:
@@ -137,6 +139,9 @@ def build_create_attribute_value(
             type=AttributeType.UniString,
             value=str(normalized),
         )
+
+    if attribute_type == AttributeType.Link:
+        return CreateLinkFieldRequestBody(id=attribute_id, value=str(normalized))
 
     if attribute_type == AttributeType.Number:
         return CreateNumberFieldRequestBody(
@@ -227,6 +232,9 @@ def build_update_attribute_value(
             type=AttributeType.UniString,
             value=str(normalized),
         )
+
+    if attribute_type == AttributeType.Link:
+        return UpdateLinkFieldRequestBody(type=AttributeType.Link, value=str(normalized))
 
     if attribute_type == AttributeType.Number:
         return UpdateNumberFieldRequestBody(

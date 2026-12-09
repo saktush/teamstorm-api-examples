@@ -2,7 +2,7 @@
 
 This document records behavior relevant to callers of the TeamStorm CWM Public API. Its public sources of truth are:
 
-- the committed OpenAPI snapshot [`../openapi/swagger-v4.25.0b.json`](../openapi/swagger-v4.25.0b.json);
+- the committed OpenAPI snapshot [`../openapi/swagger-v4.24.1.json`](../openapi/swagger-v4.24.1.json);
 - the typed request/response models and resource wrappers in this repository;
 - responses observed on the TeamStorm deployment you operate against.
 
@@ -116,7 +116,7 @@ Common classes of responses include:
 - `409` — conflict on operations that define it;
 - `413` — request or upload exceeds an enforced limit;
 - `423` — resource temporarily locked, for example by file policy;
-- `429` — possible infrastructure-level throttling even when not described by the OpenAPI snapshot;
+- `429` — request throttling; documented across all operations in the v4.24.1 OpenAPI snapshot;
 - `5xx` — server or downstream failure.
 
 Some deployments use `402 Payment Required` for unavailable license features. Treat that as a recoverable deployment/license condition rather than an authentication failure.
@@ -156,9 +156,9 @@ Before using a new resource against production:
 6. read back state after every mutation;
 7. document deployment-specific deviations locally without committing credentials or confidential implementation details.
 
-## 11. Behavior notes for spec v4.24.0 (baseline v4.18.0)
+## 11. Behavior notes for spec v4.24.1 (baseline v4.18.0)
 
-The committed snapshot is v4.24.0 (170 operations, 38 tags). Compared with v4.18.0 it adds 11 operations (time metrics and work calendars), one `Permission` value, and several server-side behavior changes that do not alter the schema. Notes marked "server behavior" are not spelled out in the OpenAPI contract; confirm them on your deployment.
+The committed snapshot is v4.24.1 (170 operations, 38 tags). Compared with v4.18.0 it adds 11 operations (time metrics and work calendars), one `Permission` value, and several server-side behavior changes that do not alter the schema. Notes marked "server behavior" are not spelled out in the OpenAPI contract; confirm them on your deployment.
 
 **Time metrics (`WorkitemTimeMetricsAPI`, `WorkitemTimeMetricTemplatesAPI`).**
 
@@ -191,6 +191,6 @@ api.workitem_time_metrics.update("SPACE", workitem_id="SPACE-1", metric_id=metri
 
 **API documentation URLs (TS-7821).** The interactive API reference moved to `/api/v1/docs` and the OpenAPI JSON to `/api/v1/swagger.json`; the old `/cwm/public/swagger` and `/cwm/public/scalar` URLs redirect to `/api/v1/docs`. The API base `/cwm/public/api/v1` and the `PrivateToken` authorization are unchanged.
 
-**Web-link attribute (TS-5949), v4.25.0b.** `AttributeType` gained `Link` (now eight values). Workitem attribute values add `LinkFieldValueModel`, `CreateLinkFieldRequestBody` and `UpdateLinkFieldRequestBody`, each a plain string `value` capped at 2048 characters (nullable on update and in responses). The same schema change is already on the `patch/4.24` branch, so it is expected in 4.24.1. The snapshot is taken from the `v4.25.0b` tag.
+**Web-link attribute (TS-5949), v4.24.1.** The snapshot from the `v4.24.1` tag adds `AttributeType.Link` and the workitem models `LinkFieldValueModel`, `CreateLinkFieldRequestBody` and `UpdateLinkFieldRequestBody`. Create and update requests accept URL strings up to 2048 characters. The server requires an absolute URL with a host and rejects unsupported schemes. Update requests use `value: null` to clear the attribute. Read responses can contain a string or `null`.
 
 **Permission enum.** `Permission` gained `WorkspaceTimeMetrics` in v4.24.0; the wrapper also mirrors `WorkspaceTreeMove`, which was missing from the v4.18.0-era enum. `tests/api/test_models_enums.py` compares every wrapper enum with the committed snapshot.

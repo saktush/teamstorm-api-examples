@@ -133,7 +133,7 @@ class CreateTimeFieldRequestBody(CreateAttributeValueRequestBody):
     value: int  # int32
 
 
-# Discriminated union of all seven create-attribute-value request shapes,
+# Discriminated union of all eight create-attribute-value request shapes,
 # tagged by `type`. Pass one of the concrete `Create*FieldRequestBody`
 # instances (never `CreateAttributeValueRequestBody` itself) wherever a
 # workitem-creation attribute value is required.
