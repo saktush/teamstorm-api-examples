@@ -5,6 +5,7 @@ from pydantic import TypeAdapter, ValidationError
 from teamstorm.models.enums import AttributeType
 from teamstorm.models.workitems_attributes_update import (
     UpdateDateFieldRequestBody,
+    UpdateLinkFieldRequestBody,
     UpdateNumberFieldRequestBody,
     UpdateTagFieldRequestBody,
     UpdateTimeFieldRequestBody,
@@ -22,6 +23,7 @@ class WorkitemAttributeUpdateModelsTestCase(unittest.TestCase):
     def test_discriminator_parses_all_variants(self) -> None:
         cases = [
             ({"type": "UniString", "value": "abc"}, UpdateUniStringFieldRequestBody),
+            ({"type": "Link", "value": "https://example.com"}, UpdateLinkFieldRequestBody),
             ({"type": "Number", "value": 1.5}, UpdateNumberFieldRequestBody),
             ({"type": "Date", "value": "2026-03-17T10:00:00Z"}, UpdateDateFieldRequestBody),
             ({"type": "UniSelect", "value": "opt-1"}, UpdateUniSelectFieldRequestBody),
@@ -62,6 +64,43 @@ class WorkitemAttributeUpdateModelsTestCase(unittest.TestCase):
     def test_extra_fields_are_rejected(self) -> None:
         with self.assertRaises(ValidationError):
             self.adapter.validate_python({"type": "Number", "value": 1, "extra": True})
+
+    def test_link_variant_clears_with_null_and_enforces_max_length(self) -> None:
+        cleared = self.adapter.validate_python({"type": "Link", "value": None})
+        self.assertIsInstance(cleared, UpdateLinkFieldRequestBody)
+        self.assertIsNone(cleared.value)
+        self.assertEqual({"type": "Link", "value": None}, cleared.model_dump(exclude_none=False))
+
+        self.adapter.validate_python({"type": "Link", "value": "h" * 2048})
+        with self.assertRaises(ValidationError):
+            self.adapter.validate_python({"type": "Link", "value": "h" * 2049})
+        with self.assertRaises(ValidationError):
+            UpdateLinkFieldRequestBody.model_validate({"type": "Link"})
+
+    def test_link_create_and_response_models(self) -> None:
+        from uuid import uuid4
+
+        from pydantic import TypeAdapter as _TypeAdapter
+
+        from teamstorm.models.attributes import AttributeFieldValue, LinkFieldValueModel
+        from teamstorm.models.workitems_attributes_create import (
+            CreateLinkFieldRequestBody,
+            CreateWorkitemAttributeRequestBody,
+        )
+
+        attr_id = uuid4()
+        created = _TypeAdapter(CreateWorkitemAttributeRequestBody).validate_python(
+            {"type": "Link", "id": str(attr_id), "value": "https://example.com"}
+        )
+        self.assertIsInstance(created, CreateLinkFieldRequestBody)
+        with self.assertRaises(ValidationError):
+            CreateLinkFieldRequestBody(id=attr_id, value="h" * 2049)
+
+        value = _TypeAdapter(AttributeFieldValue).validate_python(
+            {"type": "Link", "id": str(attr_id), "name": "Docs", "value": None}
+        )
+        self.assertIsInstance(value, LinkFieldValueModel)
+        self.assertIsNone(value.value)
 
 
 if __name__ == "__main__":

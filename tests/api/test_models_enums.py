@@ -27,6 +27,7 @@ class EnumsModelTestCase(unittest.TestCase):
                 AttributeType,
                 [
                     "UniString",
+                    "Link",
                     "Number",
                     "Date",
                     "UniSelect",
@@ -201,7 +202,7 @@ class EnumsModelTestCase(unittest.TestCase):
         wrapper with exactly the spec's values (no missing value, no extra
         one, same order), and every wrapper enum must exist in the spec.
         """
-        spec_path = Path(__file__).resolve().parent.parent.parent / "docs" / "openapi" / "swagger-v4.24.0.json"
+        spec_path = Path(__file__).resolve().parent.parent.parent / "docs" / "openapi" / "swagger-v4.25.0b.json"
         schemas = json.loads(spec_path.read_text(encoding="utf-8"))["components"]["schemas"]
         spec_enums = {name: schema["enum"] for name, schema in schemas.items() if "enum" in schema}
 

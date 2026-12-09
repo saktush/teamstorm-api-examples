@@ -11,6 +11,7 @@ from .attributes import (
     CreateAttributeOptionRequestBody,
     CreateAttributeRequestBody,
     DateFieldValueModel,
+    LinkFieldValueModel,
     NumberFieldValueModel,
     PatchAttributeOptionModel,
     PatchAttributeOptionRequestBody,
@@ -170,6 +171,7 @@ from .workflows import (
 from .workitems import WorkitemsCountModel
 from .workitems_attributes_update import (
     UpdateDateFieldRequestBody,
+    UpdateLinkFieldRequestBody,
     UpdateNumberFieldRequestBody,
     UpdateTagFieldRequestBody,
     UpdateTimeFieldRequestBody,
@@ -239,6 +241,7 @@ __all__ = [
     "GroupPrincipalModel",
     "LinkTypeModel",
     "LinkTypeModelList",
+    "LinkFieldValueModel",
     "NumberFieldValueModel",
     "OpenIdConnectionModel",
     "OptionModel",
@@ -316,6 +319,7 @@ __all__ = [
     "UpdateCommentRequestBody",
     "UpdateCommentVisibilitySettingsRequestBody",
     "UpdateDateFieldRequestBody",
+    "UpdateLinkFieldRequestBody",
     "UpdateNumberFieldRequestBody",
     "UpdateQueryPrincipalModel",
     "UpdateQueryVisibilitySettingsRequestBody",

@@ -194,6 +194,18 @@ class UniStringFieldValueModel(AttributeValueModel):
     value: str | None = None
 
 
+class LinkFieldValueModel(AttributeValueModel):
+    """
+    Value variant selected when `type == "Link"`: a web-link (URL) attribute
+    value. `value` is a plain string (or `None` if unset).
+
+    Swagger: LinkFieldValueModel (allOf AttributeValueModel + value)
+    """
+
+    type: Literal[AttributeType.Link] = AttributeType.Link
+    value: str | None = None
+
+
 class NumberFieldValueModel(AttributeValueModel):
     """
     Value variant selected when `type == "Number"`: `value` is a float (or
@@ -276,6 +288,7 @@ class TimeFieldValueModel(AttributeValueModel):
 # field automatically on validation.
 AttributeFieldValue = Annotated[
     UniStringFieldValueModel
+    | LinkFieldValueModel
     | NumberFieldValueModel
     | DateFieldValueModel
     | UniSelectFieldValueModel

@@ -57,6 +57,18 @@ class UpdateUniStringFieldRequestBody(UpdateAttributeValueRequestBody):
     value: str | None
 
 
+class UpdateLinkFieldRequestBody(UpdateAttributeValueRequestBody):
+    """
+    Variant selected when `type == "Link"`: `value` is a nullable string of at
+    most 2048 characters -- pass `None` to clear the attribute.
+
+    Swagger: UpdateLinkFieldRequestBody (allOf UpdateAttributeValueRequestBody + value)
+    """
+
+    type: Literal[AttributeType.Link]
+    value: str | None = Field(max_length=2048)
+
+
 class UpdateNumberFieldRequestBody(UpdateAttributeValueRequestBody):
     """
     Variant selected when `type == "Number"`: `value` is a nullable float --
@@ -138,6 +150,7 @@ class UpdateTimeFieldRequestBody(UpdateAttributeValueRequestBody):
 # WorkitemsAPI.update_attribute.
 UpdateWorkitemAttributeRequestBody = Annotated[
     UpdateUniStringFieldRequestBody
+    | UpdateLinkFieldRequestBody
     | UpdateNumberFieldRequestBody
     | UpdateDateFieldRequestBody
     | UpdateUniSelectFieldRequestBody

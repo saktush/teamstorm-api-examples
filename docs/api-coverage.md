@@ -1,8 +1,8 @@
 # CWM Python API wrapper — Operation Coverage
 
-Full mapping of every CWM Public API spec operation (OpenAPI 3.0.4, `docs/openapi/swagger-v4.24.0.json`, 170 operations across 38 tags) to the concrete `teamstorm` API wrapper method that implements it.
+Full mapping of every CWM Public API spec operation (OpenAPI 3.0.4, `docs/openapi/swagger-v4.25.0b.json`, 170 operations across 38 tags) to the concrete `teamstorm` API wrapper method that implements it.
 
-**Status: 170/170 operations implemented (100%).** Verified by `tests/api/test_api_coverage.py`, which asserts the manifest in `tests/api/api_coverage_manifest.py` is both internally consistent and exactly equal, in both directions, to the operation set of the committed spec snapshot `docs/openapi/swagger-v4.24.0.json` -- no operation missing, no phantom entry.
+**Status: 170/170 operations implemented (100%).** Verified by `tests/api/test_api_coverage.py`, which asserts the manifest in `tests/api/api_coverage_manifest.py` is both internally consistent and exactly equal, in both directions, to the operation set of the committed spec snapshot `docs/openapi/swagger-v4.25.0b.json` -- no operation missing, no phantom entry.
 
 This table is generated from that same manifest, so it cannot drift from what the coverage test actually checks.
 
