@@ -51,7 +51,9 @@ class TimeTrackingAPI(BaseAPI):
         List time-tracking entries across every workspace the caller can see.
 
         start_date: required lower bound (inclusive) on entry date.
-        end_date: optional upper bound on entry date.
+        end_date: optional upper bound on entry date. Prefer passing both
+        bounds. On Sales 4.24.1 b, a request with only start_date returned
+        HTTP 500, and adding end_date made the request succeed.
         users: optional comma-separated list of usernames (logins) to filter
         by -- NOT full names, GUIDs, or emails; the server resolves each
         entry by login and 400s if one doesn't resolve (see

@@ -665,10 +665,16 @@ def git_tokens(ctx: Ctx) -> None:
     api.git_integration_tokens.refresh(ws, token_id=token.id)
 
 
-def time_tracking(ctx: Ctx) -> None:
+def time_tracking_entries(ctx: Ctx) -> None:
     start = ctx.started - dt.timedelta(days=7)
-    ctx.api.time_tracking.list(start_date=start)
-    ctx.api.time_tracking.list_updates(start_date=start)
+    users = ",".join(user.username for user in ctx.reg["users"])
+    ctx.api.time_tracking.list(start_date=start, end_date=ctx.started, users=users)
+
+
+def time_tracking_updates(ctx: Ctx) -> None:
+    start = ctx.started - dt.timedelta(days=7)
+    users = ",".join(user.username for user in ctx.reg["users"])
+    ctx.api.time_tracking.list_updates(start_date=start, end_date=ctx.started, users=users)
 
 
 def queries(ctx: Ctx) -> None:
@@ -869,7 +875,8 @@ def build_steps() -> list[Step]:
             git_tokens,
             needs=("ws_a",),
         ),
-        Step("time tracking", ("GetTimeTrackingEntries", "GetTimeTrackingEntriesUpdates"), time_tracking),
+        Step("time tracking entries", ("GetTimeTrackingEntries",), time_tracking_entries, needs=("users",)),
+        Step("time tracking updates", ("GetTimeTrackingEntriesUpdates",), time_tracking_updates, needs=("users",)),
         Step("queries", ("ListQueryWorkitems", "GetQueryVisibilitySettings"), queries),
         # --- cleanup, reverse order; every step runs whenever its object is still registered ---
         Step("remember attachment owners", (), _remember_attachment_owners, cleanup=True),

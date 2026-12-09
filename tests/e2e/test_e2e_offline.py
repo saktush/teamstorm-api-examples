@@ -8,6 +8,7 @@ import re
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 from uuid import UUID, uuid4
 
@@ -204,7 +205,7 @@ class ReportTestCase(unittest.TestCase):
         self.assertIn(f"PASS 1/{len(OPERATIONS) - len(EXCLUDED)}", summary)
 
 
-class ScenarioCompletenessTestCase(unittest.TestCase):
+class ScenarioTestCase(unittest.TestCase):
     def test_declared_ops_plus_excluded_equal_manifest(self) -> None:
         declared = {op for step in build_steps() for op in step.ops}
         self.assertEqual(set(), declared - set(OPERATIONS), "steps declare unknown operations")
@@ -215,3 +216,26 @@ class ScenarioCompletenessTestCase(unittest.TestCase):
     def test_step_names_unique(self) -> None:
         names = [step.name for step in build_steps()]
         self.assertEqual(len(names), len(set(names)))
+
+    def test_time_tracking_updates_run_after_entries_fail(self) -> None:
+        ctx = _ctx()
+        ctx.started = dt.datetime(2026, 12, 9, 14, 0, tzinfo=dt.timezone.utc)
+        ctx.reg["users"] = [SimpleNamespace(username="demo.user1"), SimpleNamespace(username="demo.user4")]
+        entries, updates = "GetTimeTrackingEntries", "GetTimeTrackingEntriesUpdates"
+        steps = [step for step in build_steps() if entries in step.ops or updates in step.ops]
+        responses = [
+            _response(500, {"key": "UnknownError"}),
+            _response(200, {"items": [], "fromToken": None, "nextToken": None, "maxItemsCount": 500}),
+        ]
+        with mock.patch.object(ctx.client.session, "request", side_effect=responses) as request:
+            results = run_steps(ctx, steps)
+
+        statuses = op_statuses(steps, results, ctx.client.calls)
+        self.assertEqual(("FAIL", "PASS"), (statuses[entries].status, statuses[updates].status))
+        expected_params = {
+            "startDate": "2026-12-02T14:00:00+00:00",
+            "endDate": "2026-12-09T14:00:00+00:00",
+            "users": "demo.user1,demo.user4",
+            "maxItemsCount": 500,
+        }
+        self.assertEqual([expected_params, expected_params], [call.kwargs["params"] for call in request.call_args_list])

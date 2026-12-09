@@ -255,8 +255,8 @@ Tag count: 38. Operation count: 170 / 170.
 
 | HTTP | Path | operationId | API wrapper method |
 |---|---|---|---|
-| GET | `/workspaces/time-tracking-entries` | GetTimeTrackingEntries | `api.time_tracking.list(...)` |
-| GET | `/workspaces/time-tracking-entries/updates` | GetTimeTrackingEntriesUpdates | `api.time_tracking.list_updates(...)` |
+| GET | `/workspaces/time-tracking-entries` | GetTimeTrackingEntries | `api.time_tracking.list(start_date=start, end_date=end)` |
+| GET | `/workspaces/time-tracking-entries/updates` | GetTimeTrackingEntriesUpdates | `api.time_tracking.list_updates(start_date=start, end_date=end)` |
 
 ### Types (7 ops)
 
