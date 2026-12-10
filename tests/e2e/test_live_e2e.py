@@ -12,6 +12,8 @@ Enable with ``RUN_LIVE_E2E=1``; run with ``-s`` to see the summary. Settings com
   delete them, without it the candidates are only listed.
 
 Reports go to ``build/e2e/<prefix>.md`` and ``.json``. The test fails when any operation or step is FAIL.
+The start-date-only time-tracking entries step checks that the API accepts an omitted ``endDate``.
+Sales 4.24.1 b returned HTTP 500 for this request. The bounded entries and updates steps still run.
 """
 
 from __future__ import annotations

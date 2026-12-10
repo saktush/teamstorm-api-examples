@@ -217,25 +217,36 @@ class ScenarioTestCase(unittest.TestCase):
         names = [step.name for step in build_steps()]
         self.assertEqual(len(names), len(set(names)))
 
-    def test_time_tracking_updates_run_after_entries_fail(self) -> None:
-        ctx = _ctx()
-        ctx.started = dt.datetime(2026, 12, 9, 14, 0, tzinfo=dt.timezone.utc)
-        ctx.reg["users"] = [SimpleNamespace(username="demo.user1"), SimpleNamespace(username="demo.user4")]
+    def test_time_tracking_checks_both_entries_queries_independently(self) -> None:
         entries, updates = "GetTimeTrackingEntries", "GetTimeTrackingEntriesUpdates"
         steps = [step for step in build_steps() if entries in step.ops or updates in step.ops]
-        responses = [
-            _response(500, {"key": "UnknownError"}),
-            _response(200, {"items": [], "fromToken": None, "nextToken": None, "maxItemsCount": 500}),
-        ]
-        with mock.patch.object(ctx.client.session, "request", side_effect=responses) as request:
-            results = run_steps(ctx, steps)
-
-        statuses = op_statuses(steps, results, ctx.client.calls)
-        self.assertEqual(("FAIL", "PASS"), (statuses[entries].status, statuses[updates].status))
-        expected_params = {
+        start_only_params = {"startDate": "2026-12-02T14:00:00+00:00", "maxItemsCount": 500}
+        bounded_params = {
             "startDate": "2026-12-02T14:00:00+00:00",
             "endDate": "2026-12-09T14:00:00+00:00",
             "users": "demo.user1,demo.user4",
             "maxItemsCount": 500,
         }
-        self.assertEqual([expected_params, expected_params], [call.kwargs["params"] for call in request.call_args_list])
+        ok = _response(200, {"items": [], "fromToken": None, "nextToken": None, "maxItemsCount": 500})
+        error = _response(500, {"key": "UnknownError"})
+        cases = (
+            ("start date only fails", [error, ok, ok], ["FAIL", "PASS", "PASS"], "FAIL"),
+            ("bounded entries fail", [ok, error, ok], ["PASS", "FAIL", "PASS"], "FAIL"),
+            ("both entries calls succeed", [ok, ok, ok], ["PASS", "PASS", "PASS"], "PASS"),
+        )
+        for name, responses, expected_steps, expected_entries in cases:
+            with self.subTest(name):
+                ctx = _ctx()
+                ctx.started = dt.datetime(2026, 12, 9, 14, 0, tzinfo=dt.timezone.utc)
+                ctx.reg["users"] = [SimpleNamespace(username="demo.user1"), SimpleNamespace(username="demo.user4")]
+                with mock.patch.object(ctx.client.session, "request", side_effect=responses) as request:
+                    results = run_steps(ctx, steps)
+
+                self.assertEqual(expected_steps, [result.status for result in results])
+                statuses = op_statuses(steps, results, ctx.client.calls)
+                self.assertEqual(expected_entries, statuses[entries].status)
+                self.assertEqual("PASS", statuses[updates].status)
+                self.assertEqual(
+                    [start_only_params, bounded_params, bounded_params],
+                    [call.kwargs["params"] for call in request.call_args_list],
+                )

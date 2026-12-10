@@ -665,6 +665,10 @@ def git_tokens(ctx: Ctx) -> None:
     api.git_integration_tokens.refresh(ws, token_id=token.id)
 
 
+def time_tracking_entries_start_only(ctx: Ctx) -> None:
+    ctx.api.time_tracking.list(start_date=ctx.started - dt.timedelta(days=7))
+
+
 def time_tracking_entries(ctx: Ctx) -> None:
     start = ctx.started - dt.timedelta(days=7)
     users = ",".join(user.username for user in ctx.reg["users"])
@@ -874,6 +878,9 @@ def build_steps() -> list[Step]:
             ("CreateToken", "GetToken", "ListTokens", "UpdateToken", "RefreshToken"),
             git_tokens,
             needs=("ws_a",),
+        ),
+        Step(
+            "time tracking entries with start date only", ("GetTimeTrackingEntries",), time_tracking_entries_start_only
         ),
         Step("time tracking entries", ("GetTimeTrackingEntries",), time_tracking_entries, needs=("users",)),
         Step("time tracking updates", ("GetTimeTrackingEntriesUpdates",), time_tracking_updates, needs=("users",)),
