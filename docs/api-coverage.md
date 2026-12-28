@@ -1,10 +1,12 @@
 # TeamStorm CWM Public API — REST endpoints and Python methods
 
-Full mapping of every CWM Public API spec operation (OpenAPI 3.0.4, `docs/openapi/swagger-v4.24.1.json`, 170 operations across 38 tags) to the concrete `teamstorm` API wrapper method that implements it.
+Full mapping of every CWM Public API spec operation (OpenAPI 3.0.4, `docs/openapi/swagger-v4.37.0.json`, 172 operations across 38 tags) to the concrete `teamstorm` API wrapper method that implements it.
 
-**Status: 170/170 operations implemented (100%).** Verified by `tests/api/test_api_coverage.py`, which asserts the manifest in `tests/api/api_coverage_manifest.py` is both internally consistent and exactly equal, in both directions, to the operation set of the committed spec snapshot `docs/openapi/swagger-v4.24.1.json` -- no operation missing, no phantom entry.
+**Status: 172/172 operations implemented (100%).** Verified by `tests/api/test_api_coverage.py`, which asserts the manifest in `tests/api/api_coverage_manifest.py` is both internally consistent and exactly equal, in both directions, to the operation set of the committed spec snapshot `docs/openapi/swagger-v4.37.0.json` -- no operation missing, no phantom entry.
 
 This table is generated from that same manifest, so it cannot drift from what the coverage test actually checks.
+
+The current snapshot comes from `src/backend/dotnet/CwmPublicGateway.Api/openapispec.json` at TeamStorm tag `v4.37.0` (580631bf). A separate regression test checks all 170 routes from 4.24.1. Route coverage does not establish live server compatibility.
 
 How to read the "API wrapper method" column: `api_property.method(...)` -- `api_property` is the `TeamStormAPI` property (e.g. `api.workitems`), `method` is the method you call on the object it returns (e.g. `api.workitems.get(...)`).
 
@@ -35,8 +37,8 @@ How to read the "API wrapper method" column: `api_property.method(...)` -- `api_
 | Statuses | 3 | `StatusesAPI` | `teamstorm/api/statuses.py` |
 | TimeTracking | 2 | `TimeTrackingAPI` | `teamstorm/api/time_tracking.py` |
 | Types | 7 | `TypesAPI` | `teamstorm/api/types.py` |
-| UserGroups | 2 | `GroupsAPI` | `teamstorm/api/groups.py` |
-| Users | 4 | `UsersAPI` | `teamstorm/api/users.py` |
+| UserGroups | 3 | `GroupsAPI` | `teamstorm/api/groups.py` |
+| Users | 5 | `UsersAPI` | `teamstorm/api/users.py` |
 | WorkCalendars | 1 | `WorkCalendarsAPI` | `teamstorm/api/work_calendars.py` |
 | Workflows | 5 | `WorkflowsAPI` | `teamstorm/api/workflows.py` |
 | WorkitemAttachments | 9 | `WorkitemAttachmentsAPI` | `teamstorm/api/attachments.py` |
@@ -50,9 +52,9 @@ How to read the "API wrapper method" column: `api_property.method(...)` -- `api_
 | WorkspaceGroups | 6 | `WorkspaceGroupsAPI` | `teamstorm/api/workspace_groups.py` |
 | WorkspaceUsers | 6 | `WorkspaceUsersAPI` | `teamstorm/api/workspace_users.py` |
 | Workspaces | 5 | `WorkspacesAPI` | `teamstorm/api/workspaces.py` |
-| **TOTAL** | **170** | | |
+| **TOTAL** | **172** | | |
 
-Tag count: 38. Operation count: 170 / 170.
+Tag count: 38. Operation count: 172 / 172.
 
 ## Full operation table
 
@@ -270,14 +272,15 @@ Tag count: 38. Operation count: 170 / 170.
 | DELETE | `/workspaces/{workspace}/types/{type}/attributes/{attributeId}` | DeleteTypeAttribute | `api.types.remove_attribute(...)` |
 | POST | `/workspaces/{workspace}/types/{type}/attributes/{attributeId}` | AddTypeAttribute | `api.types.add_attribute(...)` |
 
-### UserGroups (2 ops)
+### UserGroups (3 ops)
 
 | HTTP | Path | operationId | API wrapper method |
 |---|---|---|---|
 | GET | `/user-groups` | ListUserGroups | `api.groups.list(...)` |
 | GET | `/user-groups/{group}` | GetUserGroup | `api.groups.get(...)` |
+| GET | `/user-groups/{group}/users` | ListGroupUsers | `api.groups.list_users(...)` |
 
-### Users (4 ops)
+### Users (5 ops)
 
 | HTTP | Path | operationId | API wrapper method |
 |---|---|---|---|
@@ -285,6 +288,7 @@ Tag count: 38. Operation count: 170 / 170.
 | POST | `/users/block/{userId}` | BlockUser | `api.users.block(...)` |
 | POST | `/users/unblock/{userId}` | UnblockUser | `api.users.unblock(...)` |
 | GET | `/users/{user}` | GetUser | `api.users.get(...)` |
+| GET | `/users/{user}/groups` | ListGroupsByUser | `api.users.list_groups(...)` |
 
 ### WorkCalendars (1 op)
 

@@ -151,18 +151,15 @@ class PatchDocumentRequestBody(TsBaseModel):
     Swagger: PatchDocumentRequestBody
     required: (none -- every field optional, partial-merge PATCH)
 
-    NOTE: `status` is the ONLY patchable field for a document (verified: the
-    server reads only `status` from the request body -- there is no way to
-    change a document's name or content after creation via the public API;
-    see docs/api-analysis/upstream-semantics.md §7).
-
-    The API layer serializes this with exclude_unset=True (and
-    exclude_none=False to override TsBaseModel's own default): a field never
-    assigned here is omitted from the request entirely (server: leave status
-    unchanged), while status explicitly assigned None is sent as JSON null
-    (server: clear the document's status).
+    TeamStorm 4.37+ supports name, content, labels and parent_id in addition to status.
+    Omit fields to preserve them. Empty content clears the page body, labels replace
+    the entire set, and explicit parent_id=None moves the page to the workspace root.
     """
 
+    name: str | None = None
+    content: str | None = None
+    parent_id: UUID | None = Field(default=None, alias="parentId")
+    labels: list[str] | None = None
     status: str | None = None
 
 

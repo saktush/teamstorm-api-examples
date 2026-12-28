@@ -2,7 +2,7 @@
 
 This document records behavior relevant to callers of the TeamStorm CWM Public API. Its public sources of truth are:
 
-- the committed OpenAPI snapshot [`../openapi/swagger-v4.24.1.json`](../openapi/swagger-v4.24.1.json);
+- the committed OpenAPI snapshot [`../openapi/swagger-v4.37.0.json`](../openapi/swagger-v4.37.0.json);
 - the typed request/response models and resource wrappers in this repository;
 - responses observed on the TeamStorm deployment you operate against.
 
@@ -158,7 +158,7 @@ Before using a new resource against production:
 
 ## 11. Behavior notes for spec v4.24.1 (baseline v4.18.0)
 
-The committed snapshot is v4.24.1 (170 operations, 38 tags). Compared with v4.18.0 it adds 11 operations (time metrics and work calendars), one `Permission` value, and several server-side behavior changes that do not alter the schema. Notes marked "server behavior" are not spelled out in the OpenAPI contract; confirm them on your deployment.
+The legacy regression fixture covers v4.24.1 (170 operations, 38 tags). Compared with v4.18.0 it adds 11 operations (time metrics and work calendars), one `Permission` value, and several server-side behavior changes that do not alter the schema. Notes marked "server behavior" are not spelled out in the OpenAPI contract; confirm them on your deployment.
 
 **Time metrics (`WorkitemTimeMetricsAPI`, `WorkitemTimeMetricTemplatesAPI`).**
 

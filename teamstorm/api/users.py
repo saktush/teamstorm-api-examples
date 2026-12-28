@@ -1,19 +1,20 @@
 from __future__ import annotations
 
+import builtins
 from typing import Any
 from uuid import UUID
 
 from pydantic import TypeAdapter
 
 from ._base import BaseAPI
-from ..models.common import UserModel
+from ..models.common import GroupModel, GroupModelList, UserModel
 
 
 class UsersAPI(BaseAPI):
     """
     Tenant-wide user accounts: lookup, and blocking/unblocking sign-in.
 
-    4 ops (Users tag): list, get, block, unblock. Global
+    5 ops (Users tag): list, get, list_groups, block, unblock. Global
     (non-workspace-scoped) resource -- no method takes a workspace_key.
     Workspace membership and per-workspace roles live in WorkspaceUsersAPI.
     """
@@ -70,6 +71,11 @@ class UsersAPI(BaseAPI):
 
         data = self.client.get(f"/users/{user}", params=params or None)
         return UserModel.model_validate(data)
+
+    def list_groups(self, user_id: UUID) -> builtins.list[GroupModel]:
+        """Return all tenant groups for a user UUID in one request (TeamStorm 4.37+)."""
+        data = self.client.get(f"/users/{user_id}/groups")
+        return GroupModelList.model_validate(data).items
 
     def block(self, user_id: UUID) -> None:
         """

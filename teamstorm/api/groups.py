@@ -1,12 +1,13 @@
 from __future__ import annotations
 
+import builtins
 from typing import Any
 from uuid import UUID
 
 from pydantic import TypeAdapter
 
 from teamstorm.api._base import BaseAPI
-from teamstorm.models.common import GroupModel
+from teamstorm.models.common import GroupModel, UserModel
 
 
 class GroupsAPI(BaseAPI):
@@ -14,8 +15,8 @@ class GroupsAPI(BaseAPI):
     Tenant-wide user groups (identity groups, distinct from workspace-scoped
     membership managed by WorkspaceGroupsAPI).
 
-    2 ops (UserGroups tag): list, get. Global (non-workspace-scoped)
-    resource -- neither method takes a workspace_key.
+    3 ops (UserGroups tag): list, get, list_users. Global (non-workspace-scoped)
+    resource -- no method takes a workspace_key.
     """
 
     def list(
@@ -60,3 +61,13 @@ class GroupsAPI(BaseAPI):
 
         data = self.client.get(f"/user-groups/{group}", params=params or None)
         return GroupModel.model_validate(data)
+
+    def list_users(
+        self, group_id: UUID, *, from_token: str | None = None, max_items_count: int = 50
+    ) -> builtins.list[UserModel]:
+        """Collect all members from the given cursor. Page size is 1–1000 (TeamStorm 4.37+)."""
+        params: dict[str, Any] = {"maxItemsCount": max_items_count}
+        if from_token is not None:
+            params["fromToken"] = from_token
+        data = self.client.get_all(f"/user-groups/{group_id}/users", params=params)
+        return TypeAdapter(list[UserModel]).validate_python(data)

@@ -21,6 +21,12 @@
 
 Do not blindly retry creates, comments, links, or uploads. Do not delete the workspace unless cleanup is explicitly requested.
 
+## TeamStorm 4.37 checks
+
+- Before writes, use `api.users.list_groups(user.id)` and `api.groups.list_users(group.id, max_items_count=1)` on a small test group with at least two members. Verify both directions and pagination.
+- On the disposable Wiki page, patch name, content and labels. Read back and check the text after HTML normalization. Move it under a second test page with `parent_id`, then back to the root with `parent_id=None`. Verify placement after each change.
+- Record missing fixtures or older server versions as skipped checks.
+
 ## Report contract
 
 Record the Git commit, sanitized host, UTC start/end, workspace key/ID, PASS/FAIL/SKIP per step, created IDs, artifact paths, redacted errors, whether mutations occurred, and the next action. Authentication failure before mutation is **BLOCKED**, not a wrapper failure.

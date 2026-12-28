@@ -135,6 +135,14 @@ def preflight(ctx: Ctx) -> None:
     ctx.reg["calendars"] = api.work_calendars.list()
 
 
+def user_groups(ctx: Ctx) -> None:
+    ctx.api.users.list_groups(_user(ctx, 1).id)
+
+
+def group_users(ctx: Ctx) -> None:
+    ctx.api.groups.list_users(ctx.reg["group"].id)
+
+
 def global_groups(ctx: Ctx) -> None:
     wanted = ctx.env.get("E2E_GROUP")
     groups = ctx.api.groups.list(name=wanted) if wanted else ctx.api.groups.list()
@@ -596,7 +604,22 @@ def documents(ctx: Ctx) -> None:
         ),
     )
     ctx.reg["doc"] = doc
-    api.documents.get(ws, document_id=doc.id)
+    parent = api.documents.create(
+        ws, CreateDocumentRequestBody(name="e2e wiki parent", content="parent", parent_id=ctx.reg["ws_a"].id, labels=[])
+    )
+    api.documents.patch(ws, document_id=doc.id, body=PatchDocumentRequestBody(parent_id=parent.id))
+    body = PatchDocumentRequestBody(name="e2e updated", content="<p>updated body</p>", labels=["updated"])
+    api.documents.patch(ws, document_id=doc.id, body=body)
+    updated = api.documents.get(ws, document_id=doc.id)
+    _check(updated.name == body.name and updated.labels == body.labels, "document name or labels not updated")
+    _check("updated body" in (updated.content or ""), "document content not updated")
+    _check(updated.parent.id == parent.id, "document move was lost after editing")
+    api.documents.patch(ws, document_id=doc.id, body=PatchDocumentRequestBody(content="", labels=[]))
+    cleared = api.documents.get(ws, document_id=doc.id)
+    _check(not cleared.labels and not cleared.content, "document labels or content were not cleared")
+    api.documents.patch(ws, document_id=doc.id, body=PatchDocumentRequestBody(parent_id=None))
+    _check(api.documents.get(ws, document_id=doc.id).parent.id == ctx.reg["ws_a"].id, "move to root failed")
+    api.documents.delete(ws, document_id=parent.id)
     api.documents.list(ws)
     if statuses:
         api.document_statuses.get(ws, status_key=str(statuses[0].id))
@@ -607,10 +630,8 @@ def documents(ctx: Ctx) -> None:
                 raise
             # A new workspace lists document statuses but keeps them disabled; the API cannot enable them.
             ctx.client.calls[-1].counts = False
-            ctx.skip_op("PatchDocument", "document statuses are disabled in a new workspace")
     else:
         ctx.skip_op("GetDocumentsStatus", "the workspace has no document statuses")
-        ctx.skip_op("PatchDocument", "the workspace has no document statuses")
     _check(api.documents.block(ws, document_id=doc.id).is_blocked, "document is not blocked")
     _check(not api.documents.unblock(ws, document_id=doc.id).is_blocked, "document is still blocked")
     versions = api.document_versions.list(ws, document_id=doc.id)
@@ -749,6 +770,8 @@ def build_steps() -> list[Step]:
             preflight,
         ),
         Step("global groups", ("ListUserGroups", "GetUserGroup"), global_groups, needs=("users",)),
+        Step("user groups", ("ListGroupsByUser",), user_groups, needs=("users",)),
+        Step("group users", ("ListGroupUsers",), group_users, needs=("group",)),
         Step("create workspaces", ("CreateWorkspace",), create_workspaces, needs=("users",)),
         Step("sweep earlier runs", (), sweep_earlier_runs, needs=("ws_a",), counts=False),
         Step("read workspaces", ("GetWorkspace", "PatchWorkspace"), read_workspaces, needs=a),

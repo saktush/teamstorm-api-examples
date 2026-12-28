@@ -1,6 +1,6 @@
 # tests/api/api_coverage_manifest.py
 """
-Explicit, hand-maintained manifest: every one of the 170 CWM Public API spec
+Explicit, hand-maintained manifest: every one of the 172 CWM Public API spec
 operations, mapped to the concrete `teamstorm` API wrapper method that
 implements it.
 
@@ -47,7 +47,7 @@ wrapper method. It does NOT re-verify that a given method's internal f-string
 actually produces the exact path string -- that per-method verb/path/body
 assertion is what the per-resource tests under `tests/api/test_api_*.py`
 already do (see docs/api-analysis/conventions.md section 8). The two kinds
-of test are complementary: this file proves breadth (all 170 covered,
+of test are complementary: this file proves breadth (all 172 covered,
 nothing double-counted or invented), the per-resource tests prove
 correctness (the one method for each operation calls the right
 verb/path/params).
@@ -805,14 +805,16 @@ COVERAGE_MANIFEST: List[OpMapping] = [
         "TypesAPI",
         "add_attribute",
     ),
-    # --- UserGroups (2) ----------------------------------------------------
+    # --- UserGroups (3) ----------------------------------------------------
     OpMapping("GET", "/user-groups", "UserGroups", "ListUserGroups", "groups", "GroupsAPI", "list"),
     OpMapping("GET", "/user-groups/{group}", "UserGroups", "GetUserGroup", "groups", "GroupsAPI", "get"),
-    # --- Users (4) -------------------------------------------------------------
+    OpMapping("GET", "/user-groups/{group}/users", "UserGroups", "ListGroupUsers", "groups", "GroupsAPI", "list_users"),
+    # --- Users (5) -------------------------------------------------------------
     OpMapping("GET", "/users", "Users", "ListUsers", "users", "UsersAPI", "list"),
     OpMapping("POST", "/users/block/{userId}", "Users", "BlockUser", "users", "UsersAPI", "block"),
     OpMapping("POST", "/users/unblock/{userId}", "Users", "UnblockUser", "users", "UsersAPI", "unblock"),
     OpMapping("GET", "/users/{user}", "Users", "GetUser", "users", "UsersAPI", "get"),
+    OpMapping("GET", "/users/{user}/groups", "Users", "ListGroupsByUser", "users", "UsersAPI", "list_groups"),
     # --- WorkCalendars (1) ---------------------------------------------------
     OpMapping(
         "GET", "/work-calendars", "WorkCalendars", "GetWorkCalendars", "work_calendars", "WorkCalendarsAPI", "list"

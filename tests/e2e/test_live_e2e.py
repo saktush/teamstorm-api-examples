@@ -6,14 +6,14 @@ Runs against a real TeamStorm instance and WRITES data, but only inside two work
 Enable with ``RUN_LIVE_E2E=1``; run with ``-s`` to see the summary. Settings come from the repo ``.env``/environment:
 
 - ``BASE_URL``, ``API_TOKEN`` -- as in ``.env.template``. The instance needs users ``demo.user1`` .. ``demo.user4``.
-- ``E2E_GROUP`` (optional) -- user group name for the workspace-group steps; defaults to the first group.
+- ``E2E_GROUP`` (optional) -- choose a group with the CwmUser system role. The first group may be guest-only.
 - ``E2E_QUERY_ID`` + ``E2E_QUERY_WORKSPACE`` (optional) -- an existing saved query to read; otherwise SKIP.
 - ``E2E_CLEANUP_ONLY=1`` -- only sweep workspaces left by earlier runs; ``E2E_OWNER`` (token owner's login) makes it
   delete them, without it the candidates are only listed.
 
 Reports go to ``build/e2e/<prefix>.md`` and ``.json``. The test fails when any operation or step is FAIL.
 The start-date-only time-tracking entries step checks that the API accepts an omitted ``endDate``.
-Sales 4.24.1 b returned HTTP 500 for this request. The bounded entries and updates steps still run.
+This request returned HTTP 500 on Sales 4.24.1 b and passed on 4.37.0.
 """
 
 from __future__ import annotations

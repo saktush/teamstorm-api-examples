@@ -136,6 +136,26 @@ class DocumentsAPITestCase(unittest.TestCase):
         with self.assertRaises(ValidationError):
             CreateDocumentRequestBody(name="Spec", content="Hello", labels=[])
 
+    def test_patch_document_fields_and_move(self) -> None:
+        self.client.patch.return_value = _document_payload()
+        parent = uuid4()
+        body = PatchDocumentRequestBody(name="New", content="<p>Text</p>", labels=["tag"], parent_id=parent)
+        self.api.patch(self.workspace, document_id=self.document_id, body=body)
+        self.client.patch.assert_called_once_with(
+            f"/workspaces/{self.workspace}/documents/{self.document_id}",
+            {"name": "New", "content": "<p>Text</p>", "labels": ["tag"], "parentId": str(parent)},
+        )
+
+    def test_patch_document_clear_and_move_to_root(self) -> None:
+        self.client.patch.return_value = _document_payload()
+        for fields, expected in [
+            ({"content": "", "labels": []}, {"content": "", "labels": []}),
+            ({"parent_id": None}, {"parentId": None}),
+        ]:
+            with self.subTest(fields=fields):
+                self.api.patch(self.workspace, document_id=self.document_id, body=PatchDocumentRequestBody(**fields))
+                self.assertEqual(expected, self.client.patch.call_args.args[1])
+
     def test_patch_uses_exclude_unset_and_keeps_explicit_null(self) -> None:
         self.client.patch.return_value = _document_payload()
         body = PatchDocumentRequestBody(status=None)

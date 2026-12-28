@@ -1,6 +1,6 @@
 # tests/api/test_api_coverage.py
 """
-Proves that all 170 CWM Public API spec operations are implemented by the
+Proves that all 172 CWM Public API spec operations are implemented by the
 `teamstorm` API wrappers, using the hand-maintained manifest in
 tests/api/api_coverage_manifest.py rather than parsing `teamstorm/api/*.py` source.
 
@@ -17,8 +17,8 @@ guidance, an explicit, correct manifest beats a clever, flaky parser -- this
 test suite verifies the manifest is exhaustive and self-consistent, and (when
 swagger.json is available) verifies it against the live spec too.
 
-docs/openapi/swagger-v4.24.1.json is a committed snapshot of the OpenAPI spec
-fetched from the live server, so the spec cross-check below runs in a fresh
+docs/openapi/swagger-v4.37.0.json is a committed snapshot of the OpenAPI spec
+from the v4.37.0 CwmPublicGateway.Api release tag, so the spec cross-check below runs in a fresh
 clone and in CI. The tests still skip gracefully when the file is absent.
 """
 
@@ -45,21 +45,21 @@ if str(_TESTS_DIR) not in sys.path:
 
 from api_coverage_manifest import COVERAGE_MANIFEST  # noqa: E402
 
-SWAGGER_PATH = Path(__file__).resolve().parent.parent.parent / "docs" / "openapi" / "swagger-v4.24.1.json"
+SWAGGER_PATH = Path(__file__).resolve().parent.parent.parent / "docs" / "openapi" / "swagger-v4.37.0.json"
 API_PREFIX = "/cwm/public/api/v1"
 _HTTP_VERBS = {"get", "post", "put", "patch", "delete"}
 
-EXPECTED_OPERATION_COUNT = 170
+EXPECTED_OPERATION_COUNT = 172
 
 
-def _load_spec_operations() -> set:
+def _load_spec_operations(path_to_spec: Path = SWAGGER_PATH) -> set:
     """
     Read swagger.json and return the {(HTTP_METHOD, path)} set of every
     operation in the spec, with the common API_PREFIX stripped from each
     path so it lines up with the path strings teamstorm/api/*.py modules build
     (TsClient itself prepends API_PREFIX -- see teamstorm/client.py).
     """
-    with open(SWAGGER_PATH, encoding="utf-8") as f:
+    with open(path_to_spec, encoding="utf-8") as f:
         spec = json.load(f)
 
     ops = set()
@@ -70,6 +70,13 @@ def _load_spec_operations() -> set:
             if verb.lower() in _HTTP_VERBS:
                 ops.add((verb.upper(), short_path))
     return ops
+
+
+class LegacyCoverageTestCase(unittest.TestCase):
+    def test_all_170_operations_from_4_24_1_remain_covered(self) -> None:
+        legacy = _load_spec_operations(_TESTS_DIR / "fixtures" / "swagger-v4.24.1.json")
+        self.assertEqual(170, len(legacy))
+        self.assertLessEqual(legacy, {(m.http_method, m.path) for m in COVERAGE_MANIFEST})
 
 
 class ManifestSelfConsistencyTestCase(unittest.TestCase):
@@ -121,7 +128,7 @@ class ManifestSelfConsistencyTestCase(unittest.TestCase):
 
 @unittest.skipUnless(
     SWAGGER_PATH.exists(),
-    "docs/openapi/swagger-v4.24.1.json not present -- spec cross-check skipped",
+    "docs/openapi/swagger-v4.37.0.json not present -- spec cross-check skipped",
 )
 class ManifestMatchesSpecTestCase(unittest.TestCase):
     """

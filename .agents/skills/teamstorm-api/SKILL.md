@@ -16,9 +16,9 @@ The repository is a reference implementation and example collection. Treat the c
 Prefer the versioned local release archive. It can be transferred to a machine without Git access:
 
 ```bash
-python3 -m zipfile -e teamstorm-api-examples-1.2.0.zip .
+python3 -m zipfile -e teamstorm-api-examples-1.3.0.zip .
 python3 -m venv .venv
-.venv/bin/python -m pip install ./teamstorm-api-examples-1.2.0
+.venv/bin/python -m pip install ./teamstorm-api-examples-1.3.0
 ```
 
 Verify the archive with its published `SHA256SUMS` before installation. The archive does not bundle third-party dependencies; stage compatible wheels separately for a fully offline target.
@@ -90,7 +90,7 @@ print(inspect.signature(api.workitems.list))
 - Integrations/reporting: `providers`, `open_id`, `git_integration_tokens`, `queries`, `time_tracking`.
 - Time metrics (SLA/OLA, v4.24.0): `workitem_time_metrics`, `workitem_metric_templates`, `work_calendars` (system administrators only).
 
-The exact map of all 170 committed OpenAPI operations to wrapper methods is in `docs/api-coverage.md`. Resource implementations are under `teamstorm/api/`; request and response models are under `teamstorm/models/`.
+The exact map of all 172 committed OpenAPI operations to wrapper methods is in `docs/api-coverage.md`. Resource implementations are under `teamstorm/api/`; request and response models are under `teamstorm/models/`.
 
 ## High-value method guide
 
@@ -107,6 +107,37 @@ The exact map of all 170 committed OpenAPI operations to wrapper methods is in `
 - Integrations: provider reads, OpenID connections/users, Git integration tokens, and saved-query operations.
 
 Always confirm the method signature and request model in the current checkout before a mutation.
+
+## Tenant membership and Wiki updates (TeamStorm 4.37+)
+
+Use teamstorm-api-examples 1.3.0 or later for these methods.
+Check the installed methods and `PatchDocumentRequestBody.model_fields` before using this workflow.
+Use the typed methods for membership questions. Confirm exact identities and pass UUIDs from the
+resolved tenant user and group. These calls require no workspace key.
+
+```python
+groups = api.users.list_groups(user.id)
+members = api.groups.list_users(group.id, max_items_count=100)
+```
+
+The group member call follows all pages. `max_items_count` controls page size (1–1000).
+Supply `from_token` only to start from a known cursor. User groups arrive in one response.
+
+For an authorized Wiki update, read the page first and pass only the requested changes.
+
+```python
+from teamstorm.models.documents import PatchDocumentRequestBody
+
+page = api.documents.get(workspace_key, document_id=document_id)
+body = PatchDocumentRequestBody(name=new_title)
+api.documents.patch(workspace_key, document_id=page.id, body=body)
+updated = api.documents.get(workspace_key, document_id=page.id)
+assert updated.name == new_title
+```
+
+Omit `parent_id` to keep the page in place. A parent UUID moves it within the workspace and
+explicit `parent_id=None` moves it to the root. `content=""` clears the body. `labels` replaces
+the full list and `labels=[]` removes every label. On 4.24.1 only `status` is supported.
 
 ## Common request models
 

@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Python-клиент для **TeamStorm API** помогает автоматизировать работу с задачами, спринтами и документами в TeamStorm (Тимшторм). Клиент использует CWM Public API (`/cwm/public/api/v1`) и модели Pydantic. В 35 ресурсных интерфейсах доступны все 170 операций спецификации OpenAPI версии 4.24.1.
+Python-клиент для **TeamStorm API** помогает автоматизировать работу с задачами, спринтами и документами в TeamStorm (Тимшторм). Клиент использует CWM Public API (`/cwm/public/api/v1`) и модели Pydantic. В 35 ресурсных интерфейсах доступны все 172 операции спецификации OpenAPI версии 4.37.0.
 
 - [Получить рабочее пространство на Python](#быстрый-старт)
 - [Посчитать задачи и вывести их типы](examples/README.md#quickstartpy)
@@ -25,12 +25,12 @@ Python-клиент для **TeamStorm API** помогает автоматиз
 
 ## Установка из локального архива — рекомендуемый способ
 
-Требуется Python 3.11 или новее. Получите файл `teamstorm-api-examples-1.2.0.zip` у владельца репозитория или на странице [релиза 1.2.0](https://github.com/saktush/teamstorm-api-examples/releases/tag/v1.2.0), затем:
+Требуется Python 3.11 или новее. Получите файл `teamstorm-api-examples-1.3.0.zip` у владельца репозитория или на странице [релиза 1.3.0](https://github.com/saktush/teamstorm-api-examples/releases/tag/v1.3.0), затем:
 
 ```bash
-python3 -m zipfile -e teamstorm-api-examples-1.2.0.zip .
+python3 -m zipfile -e teamstorm-api-examples-1.3.0.zip .
 python3 -m venv .venv
-.venv/bin/python -m pip install ./teamstorm-api-examples-1.2.0
+.venv/bin/python -m pip install ./teamstorm-api-examples-1.3.0
 ```
 
 Архив содержит исходный код и metadata проекта, но не сторонние зависимости. Если целевая машина полностью изолирована от сети, заранее передайте совместимые wheels для `requests`, `pydantic` и их зависимостей и установите их из локального каталога через `pip --no-index --find-links`.
@@ -152,7 +152,7 @@ calendars = api.work_calendars.list()
 
 ## Области API
 
-`TeamStormAPI` предоставляет 35 ленивых свойств: `workspaces`, `folders`, `agile`, `sprints`, `workitems`, `users`, `types`, `workflows`, `statuses`, `attributes`, комментарии, документы, вложения, права доступа, связи, портфели, роли, группы, интеграции, запросы, учёт времени и метрики времени (SLA/OLA). Полная карта 170 операций находится в [`docs/api-coverage.md`](docs/api-coverage.md).
+`TeamStormAPI` предоставляет 35 ленивых свойств: `workspaces`, `folders`, `agile`, `sprints`, `workitems`, `users`, `types`, `workflows`, `statuses`, `attributes`, комментарии, документы, вложения, права доступа, связи, портфели, роли, группы, интеграции, запросы, учёт времени и метрики времени (SLA/OLA). Полная карта всех 172 операций находится в [`docs/api-coverage.md`](docs/api-coverage.md).
 
 ## Известные особенности живого API
 
@@ -176,13 +176,13 @@ calendars = api.work_calendars.list()
 | Вложения | 18 | `workitem_attachments`, `document_attachments` |
 | Настройки пространства | 24 | `attributes`, `types`, `workflows`, `statuses` |
 | Роли | 5 | `roles` |
-| Пользователи и группы | 18 | `users`, `groups`, `workspace_users`, `workspace_groups` |
+| Пользователи и группы | 20 | `users`, `groups`, `workspace_users`, `workspace_groups` |
 | Документы | 12 | `documents`, `document_versions`, `document_statuses` |
 | Портфели | 12 | `portfolios`, `portfolio_elements` |
 | Учёт времени и запросы | 5 | `time_tracking`, `queries` |
 | Метрики времени (SLA/OLA) и рабочие календари | 11 | `workitem_time_metrics`, `workitem_metric_templates`, `work_calendars` |
 | Интеграции | 11 | `git_integration_tokens`, `open_id`, `providers` |
-| **Итого** | **170** | 35 свойств |
+| **Итого** | **172** | 35 свойств |
 
 ## Примеры
 

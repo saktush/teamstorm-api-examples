@@ -1,7 +1,7 @@
 """
 Guards the API-coverage table in README.md against arithmetic drift.
 
-The table groups the 170 spec operations into functional areas. It was
+The table groups the 172 spec operations into functional areas. It was
 hand-written once and immediately had a wrong row (26 where the manifest says
 24), which summed to 161 against the then-current total of 159 -- the kind of
 error nobody re-checks by hand on the next edit. This test re-derives the numbers

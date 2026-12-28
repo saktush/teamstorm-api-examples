@@ -97,19 +97,10 @@ class DocumentsAPI(BaseAPI):
         body: PatchDocumentRequestBody,
     ) -> DocumentModel:
         """
-        Partially update a document's status -- the only field
-        PatchDocumentRequestBody exposes (see its docstring: there is no way
-        to change name/content after creation via the public API).
-
-        workspace_key: workspace key or id.
-        document_id: document UUID (path segment).
-        body: partial document fields to update (status only).
-        Returns: the updated DocumentModel.
+        Update only the supplied document fields and return the updated DocumentModel.
         PATCH /workspaces/{workspace}/documents/{document}.
-        NOTE: serialized with exclude_unset=True, exclude_none=False (not the
-        POST/PUT default exclude_none=True): a field never assigned on body is
-        omitted from the request (server: leave unchanged), while a field
-        explicitly set to None is sent as JSON null (server: clear it).
+        On 4.37+, parent_id=None moves the page to the root. Omit it to keep the parent.
+        Earlier versions such as 4.24.1 support only status.
         """
         payload = body.model_dump(mode="json", exclude_unset=True, exclude_none=False)
         data = self.client.patch(f"/workspaces/{workspace_key}/documents/{document_id}", payload)

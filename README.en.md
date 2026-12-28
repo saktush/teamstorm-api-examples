@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Use this **TeamStorm API** client for Python to automate tasks, sprints and documents. It provides Pydantic models and 35 resource interfaces covering all 170 operations in the TeamStorm CWM Public API 4.24.1 OpenAPI specification (`/cwm/public/api/v1`).
+Use this **TeamStorm API** client for Python to automate tasks, sprints and documents. It provides Pydantic models and 35 resource interfaces covering all 172 operations in the TeamStorm CWM Public API 4.37.0 OpenAPI specification (`/cwm/public/api/v1`).
 
 - [Fetch a workspace in Python](#quick-start)
 - [Count tasks and list work item types](examples/README.en.md#quickstartpy)
@@ -15,12 +15,12 @@ This is a **reference implementation and example collection**, not a separate of
 
 ## Install from a local archive — preferred
 
-Python 3.11 or newer is required. Obtain `teamstorm-api-examples-1.2.0.zip` from the repository owner or the [1.2.0 release](https://github.com/saktush/teamstorm-api-examples/releases/tag/v1.2.0), then run:
+Python 3.11 or newer is required. Obtain `teamstorm-api-examples-1.3.0.zip` from the repository owner or the [1.3.0 release](https://github.com/saktush/teamstorm-api-examples/releases/tag/v1.3.0), then run:
 
 ```bash
-python3 -m zipfile -e teamstorm-api-examples-1.2.0.zip .
+python3 -m zipfile -e teamstorm-api-examples-1.3.0.zip .
 python3 -m venv .venv
-.venv/bin/python -m pip install ./teamstorm-api-examples-1.2.0
+.venv/bin/python -m pip install ./teamstorm-api-examples-1.3.0
 ```
 
 The archive contains the project sources and metadata, but not third-party dependencies. For a fully isolated machine, transfer compatible wheels for `requests`, `pydantic`, and their dependencies, then install them from a local directory with `pip --no-index --find-links`.
@@ -96,7 +96,7 @@ item = api.workitems.create("SPACE", body)
 
 Workspace-scoped methods take the workspace key first. Most `list()` methods collect all pages; use `client.iter_all()` for large result sets and validate each item with the matching model. PATCH calls distinguish an omitted field from an explicitly supplied `None`.
 
-`TeamStormAPI` exposes 35 lazy resource properties for workspaces, folders, workitems, documents, agile, sprints, users, roles, attributes, comments, links, attachments, portfolios, integrations, queries, time tracking, time metrics (SLA/OLA), and more. The complete 170-operation map is in [`docs/api-coverage.md`](docs/api-coverage.md).
+`TeamStormAPI` exposes 35 lazy resource properties for workspaces, folders, workitems, documents, agile, sprints, users, roles, attributes, comments, links, attachments, portfolios, integrations, queries, time tracking, time metrics (SLA/OLA), and more. The complete 172-operation map is in [`docs/api-coverage.md`](docs/api-coverage.md).
 
 ## Time metrics (SLA/OLA) and work calendars
 
@@ -151,13 +151,13 @@ calendars = api.work_calendars.list()
 | Attachments | 18 | `workitem_attachments`, `document_attachments` |
 | Workspace configuration | 24 | `attributes`, `types`, `workflows`, `statuses` |
 | Roles | 5 | `roles` |
-| Users and groups | 18 | `users`, `groups`, `workspace_users`, `workspace_groups` |
+| Users and groups | 20 | `users`, `groups`, `workspace_users`, `workspace_groups` |
 | Documents | 12 | `documents`, `document_versions`, `document_statuses` |
 | Portfolios | 12 | `portfolios`, `portfolio_elements` |
 | Time tracking and queries | 5 | `time_tracking`, `queries` |
 | Time metrics (SLA/OLA) and work calendars | 11 | `workitem_time_metrics`, `workitem_metric_templates`, `work_calendars` |
 | Integrations | 11 | `git_integration_tokens`, `open_id`, `providers` |
-| **Total** | **170** | 35 properties |
+| **Total** | **172** | 35 properties |
 
 ## Examples
 

@@ -211,7 +211,7 @@ class ScenarioTestCase(unittest.TestCase):
         self.assertEqual(set(), declared - set(OPERATIONS), "steps declare unknown operations")
         self.assertEqual(set(), declared & set(EXCLUDED), "excluded operations must not be declared")
         self.assertEqual(set(), set(OPERATIONS) - declared - set(EXCLUDED), "operations without a step")
-        self.assertEqual(170, len(OPERATIONS))
+        self.assertEqual(172, len(OPERATIONS))
 
     def test_step_names_unique(self) -> None:
         names = [step.name for step in build_steps()]
