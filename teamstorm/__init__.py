@@ -1,4 +1,4 @@
-"""TeamStorm CWM Public API: typed client, resource API wrappers, and pydantic models."""
+"""Typed Python client and Pydantic models for the TeamStorm CWM Public API."""
 
 from __future__ import annotations
 

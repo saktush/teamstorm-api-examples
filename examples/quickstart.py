@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Runnable version of the Quickstart snippet in the top-level README.
+TeamStorm API quick start: list work item types and count tasks in Python.
 
 Reads connection details from the environment (falling back to `.env` via
 python-dotenv, same as the import_toolkit scripts), constructs a TsClient /

@@ -11,7 +11,7 @@ build-backend = "setuptools.build_meta"
 # accidental upload rather than silently accepting it.
 name = "teamstorm-api-examples"
 version = "1.2.0"
-description = "Typed Python examples and reusable API wrappers around the TeamStorm CWM Public API"
+description = "TeamStorm API examples and typed Python client for task and sprint automation via the CWM Public API"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -19,7 +19,7 @@ license-files = ["LICENSE"]
 authors = [
     { name = "TeamStorm API Examples contributors" },
 ]
-keywords = ["teamstorm", "cwm", "api-client", "project-management", "pydantic", "examples"]
+keywords = ["teamstorm", "teamstorm-api", "тимшторм", "тимсторм", "cwm", "rest-api", "automation", "api-client", "project-management", "pydantic", "examples"]
 classifiers = [
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",

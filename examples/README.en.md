@@ -1,6 +1,8 @@
-# TeamStorm API Examples
+# TeamStorm API with Python — import tasks and sprints from Excel and CSV
 
 [Русская версия](README.md) | **English**
+
+Start with [read-only workspace queries](#quickstartpy), then explore [spreadsheet imports](#import_agilepy) and [synchronizing field options](#sync_uniselect_optionspy).
 
 This directory is **not an installed package**. It is available in the Git
 checkout, but after `pip install .` nothing under `examples/` is importable --

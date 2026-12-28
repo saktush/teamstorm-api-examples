@@ -1,4 +1,4 @@
-# CWM Python API wrapper — Operation Coverage
+# TeamStorm CWM Public API — REST endpoints and Python methods
 
 Full mapping of every CWM Public API spec operation (OpenAPI 3.0.4, `docs/openapi/swagger-v4.24.1.json`, 170 operations across 38 tags) to the concrete `teamstorm` API wrapper method that implements it.
 

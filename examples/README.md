@@ -1,6 +1,8 @@
-# Примеры TeamStorm API
+# TeamStorm API на Python — импорт задач и спринтов из Excel и CSV
 
 **Русский** | [English](README.en.md)
+
+Начните с [чтения задач в Тимшторм](#quickstartpy), затем изучите [импорт из таблиц](#import_agilepy) и [синхронизацию вариантов выбора](#sync_uniselect_optionspy).
 
 Этот каталог **не является устанавливаемым пакетом**. Он доступен в Git checkout,
 но после `pip install .` ничего из `examples/` импортировать нельзя: каталог

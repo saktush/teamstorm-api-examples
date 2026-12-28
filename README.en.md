@@ -1,10 +1,15 @@
-# TeamStorm API Examples
+# TeamStorm API Examples — Python client and automation scripts
 
 [Русская версия](README.md) | **English**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Practical typed examples and reusable Python wrappers for the **TeamStorm CWM Public API** (`/cwm/public/api/v1`). The repository contains an HTTP client, pydantic models, 35 resource interfaces covering 170 OpenAPI operations, and runnable automation examples.
+Use this **TeamStorm API** client for Python to automate tasks, sprints and documents. It provides Pydantic models and 35 resource interfaces covering all 170 operations in the TeamStorm CWM Public API 4.24.1 OpenAPI specification (`/cwm/public/api/v1`).
+
+- [Fetch a workspace in Python](#quick-start)
+- [Count tasks and list work item types](examples/README.en.md#quickstartpy)
+- [Import tasks and sprints from Excel or CSV](examples/README.en.md#import_agilepy)
+- [Look up a Python method by REST endpoint](docs/api-coverage.md)
 
 This is a **reference implementation and example collection**, not a separate official product. The preferred distribution method is a versioned local archive that can be transferred without Git access. It is not published to a package registry and carries no support commitment.
 
@@ -28,7 +33,7 @@ sha256sum --check SHA256SUMS
 
 ## Install from Git — alternative
 
-Users with access to the private repository may install a pinned commit:
+To install from GitHub, pin a specific commit:
 
 ```bash
 python3 -m venv .venv
